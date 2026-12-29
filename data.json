@@ -1,0 +1,314 @@
+{
+  "v": 1,
+  "savedAt": "2026-12-29T16:40:49.904Z",
+  "draft": [
+    {
+      "id": "tm1",
+      "name": "Team 1",
+      "formation": "4-3-3",
+      "style": "Balanced",
+      "players": [],
+      "slotMap": {}
+    },
+    {
+      "id": "tm2",
+      "name": "Team 2",
+      "formation": "4-2-3-1",
+      "style": "High Press",
+      "players": []
+    },
+    {
+      "id": "tm3",
+      "name": "Team 3",
+      "formation": "4-4-2",
+      "style": "Counter Attack",
+      "players": []
+    }
+  ],
+  "fixtures": {
+    "mode": "ucl",
+    "ucl": {
+      "owners": [
+        {
+          "id": "p1",
+          "name": "Player 1",
+          "clubs": [
+            "Real Madrid",
+            "Liverpool",
+            "Inter",
+            "Bayer 04 Leverkusen"
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "Player 2",
+          "clubs": [
+            "FC Barcelona",
+            "Arsenal",
+            "Juventus",
+            "Borussia Dortmund"
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "Player 3",
+          "clubs": [
+            "Manchester City",
+            "Paris SG",
+            "FC Bayern München",
+            "Atlético de Madrid"
+          ]
+        },
+        {
+          "id": "wc",
+          "name": "Wildcards",
+          "clubs": [
+            "Chelsea",
+            "AC Milan",
+            "SSC Napoli",
+            "Aston Villa"
+          ]
+        }
+      ],
+      "bracket": {
+        "r16": [
+          {
+            "id": "r16_0",
+            "home": {
+              "id": "p1_0",
+              "ownerId": "p1",
+              "club": "Real Madrid"
+            },
+            "away": {
+              "id": "p2_3",
+              "ownerId": "p2",
+              "club": "Borussia Dortmund"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_1",
+            "home": {
+              "id": "p3_2",
+              "ownerId": "p3",
+              "club": "FC Bayern München"
+            },
+            "away": {
+              "id": "p2_2",
+              "ownerId": "p2",
+              "club": "Juventus"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_2",
+            "home": {
+              "id": "p1_3",
+              "ownerId": "p1",
+              "club": "Bayer 04 Leverkusen"
+            },
+            "away": {
+              "id": "p3_1",
+              "ownerId": "p3",
+              "club": "Paris SG"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_3",
+            "home": {
+              "id": "wc_1",
+              "ownerId": "wc",
+              "club": "AC Milan"
+            },
+            "away": {
+              "id": "p3_0",
+              "ownerId": "p3",
+              "club": "Manchester City"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_4",
+            "home": {
+              "id": "p3_3",
+              "ownerId": "p3",
+              "club": "Atlético de Madrid"
+            },
+            "away": {
+              "id": "p1_2",
+              "ownerId": "p1",
+              "club": "Inter"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_5",
+            "home": {
+              "id": "wc_3",
+              "ownerId": "wc",
+              "club": "Aston Villa"
+            },
+            "away": {
+              "id": "p2_1",
+              "ownerId": "p2",
+              "club": "Arsenal"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_6",
+            "home": {
+              "id": "p1_1",
+              "ownerId": "p1",
+              "club": "Liverpool"
+            },
+            "away": {
+              "id": "wc_2",
+              "ownerId": "wc",
+              "club": "SSC Napoli"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "r16_7",
+            "home": {
+              "id": "p2_0",
+              "ownerId": "p2",
+              "club": "FC Barcelona"
+            },
+            "away": {
+              "id": "wc_0",
+              "ownerId": "wc",
+              "club": "Chelsea"
+            },
+            "hs": null,
+            "as": null,
+            "pen": null
+          }
+        ],
+        "qf": [
+          {
+            "id": "qf_0",
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "qf_1",
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "qf_2",
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "qf_3",
+            "hs": null,
+            "as": null,
+            "pen": null
+          }
+        ],
+        "sf": [
+          {
+            "id": "sf_0",
+            "hs": null,
+            "as": null,
+            "pen": null
+          },
+          {
+            "id": "sf_1",
+            "hs": null,
+            "as": null,
+            "pen": null
+          }
+        ],
+        "fn": [
+          {
+            "id": "fn_0",
+            "hs": null,
+            "as": null,
+            "pen": null
+          }
+        ]
+      }
+    },
+    "wc": {
+      "length": "standard",
+      "fixtures": [],
+      "final": {
+        "homeScore": null,
+        "awayScore": null
+      }
+    }
+  },
+  "winners": [
+    {
+      "id": "w_1798561324715",
+      "player": "Maaz",
+      "comp": "UCL",
+      "club": "Real Madrid",
+      "season": ""
+    },
+    {
+      "id": "w_1798561337611",
+      "player": "Maaz",
+      "comp": "UCL",
+      "club": "Real Madrid",
+      "season": ""
+    },
+    {
+      "id": "w_1798561353731",
+      "player": "Maaz",
+      "comp": "UCL",
+      "club": "Inter Milan",
+      "season": ""
+    },
+    {
+      "id": "w_1798561370003",
+      "player": "Shravan",
+      "comp": "UCL",
+      "club": "PSG",
+      "season": ""
+    },
+    {
+      "id": "w_1798561378211",
+      "player": "Shravan",
+      "comp": "UCL",
+      "club": "PSG",
+      "season": ""
+    },
+    {
+      "id": "w_1798561394667",
+      "player": "Shravan",
+      "comp": "WC",
+      "club": "Como",
+      "season": ""
+    },
+    {
+      "id": "w_1798561408035",
+      "player": "Pitha",
+      "comp": "WC",
+      "club": "X",
+      "season": ""
+    }
+  ]
+}
