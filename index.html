@@ -890,16 +890,16 @@
     </section>
   </main>
 
-  <!-- Simple Save & Share Modal (No accounts, no setup) -->
+  <!-- Save & Share Modal (GitHub Live Sync + Share Link + JSON Backup) -->
   <div id="share-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-lux bg-[#0d0d11] border border-amber-400/35 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+    <div class="card-lux bg-[#0d0d11] border border-amber-400/35 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-extrabold text-amber-100 flex items-center gap-2">
             <i data-lucide="share-2" class="w-4 h-4 text-amber-300"></i>
             Save &amp; Share Tournament
           </h3>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Everything auto-saves on this device. Send your friends a link or backup file — no login needed.</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Auto-saves on this device. Publish live to GitHub so the same link updates on every phone.</p>
         </div>
         <button id="close-share" class="text-zinc-400 hover:text-amber-200 transition p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -908,28 +908,66 @@
 
       <div id="share-feedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold border"></div>
 
-      <!-- Option 1: Copy Share Link -->
-      <div class="rounded-xl bg-zinc-950/90 border border-amber-400/25 p-4 space-y-2.5">
-        <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-black flex items-center justify-center">1</span>
-          <span class="text-xs font-bold text-amber-100">Share Link (Easiest for WhatsApp)</span>
+      <!-- Option 1: Publish Live to GitHub -->
+      <div class="rounded-xl bg-zinc-950/90 border border-emerald-400/30 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-black flex items-center justify-center">1</span>
+            <span class="text-xs font-bold text-emerald-200">Live Sync on GitHub (Same Link)</span>
+          </div>
+          <span id="gh-sync-badge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-400">Host</span>
         </div>
-        <p class="text-[11px] text-zinc-400 leading-relaxed">Copies a link with your Draft squads, UCL Round of 16, World Cup &amp; Past Winners packed inside. Anyone who opens it gets your exact tournament.</p>
-        <button id="copy-share-link-btn" class="btn-gold w-full py-2.5 rounded-lg text-xs font-extrabold inline-flex items-center justify-center gap-2">
+        <p class="text-[11px] text-zinc-400 leading-relaxed">Host enters their free GitHub token <strong class="text-zinc-200">once</strong> on this device. Every time you tap <strong class="text-amber-200">Publish Live</strong>, friends just refresh the site on their phones to see the latest data.</p>
+
+        <div class="grid grid-cols-1 gap-2">
+          <div>
+            <label for="gh-repo-input" class="block text-[9.5px] font-bold uppercase tracking-wider text-zinc-500 mb-1">GitHub Repo (owner/repo)</label>
+            <input id="gh-repo-input" type="text" placeholder="Maazo786/fc27-tournament" class="w-full px-3 py-1.5 rounded-lg bg-[#050507] border border-zinc-700/80 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="gh-token-input" class="block text-[9.5px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Your Private GitHub Token (kept on this device only)</label>
+            <input id="gh-token-input" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full px-3 py-1.5 rounded-lg bg-[#050507] border border-zinc-700/80 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="gh-publish-btn" class="btn-gold py-2.5 rounded-lg text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            Publish Live
+          </button>
+          <button id="gh-pull-btn" class="py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-semibold text-zinc-100 transition inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Refresh Live
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-zinc-500">
+          <span id="gh-last-sync">Friends don't need a token.</span>
+          <button id="gh-clear-token-btn" type="button" class="text-zinc-500 hover:text-rose-300 underline transition">Forget token</button>
+        </div>
+      </div>
+
+      <!-- Option 2: Copy Share Link -->
+      <div class="rounded-xl bg-zinc-950/90 border border-amber-400/20 p-4 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-black flex items-center justify-center">2</span>
+          <span class="text-xs font-bold text-amber-100">One-Time Share Link (WhatsApp)</span>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">Copies a snapshot link with your Draft squads, UCL Round of 16, World Cup &amp; Past Winners packed inside.</p>
+        <button id="copy-share-link-btn" class="w-full py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-amber-400/35 text-xs font-bold text-amber-200 transition inline-flex items-center justify-center gap-2">
           <i data-lucide="link" class="w-3.5 h-3.5"></i>
           Copy Share Link
         </button>
       </div>
 
-      <!-- Option 2: Download / Load Save File -->
+      <!-- Option 3: Download / Load Save File -->
       <div class="rounded-xl bg-zinc-950/90 border border-zinc-800/90 p-4 space-y-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 text-[11px] font-black flex items-center justify-center">2</span>
+          <span class="w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 text-[11px] font-black flex items-center justify-center">3</span>
           <span class="text-xs font-bold text-zinc-100">Save File Backup (.json)</span>
         </div>
-        <p class="text-[11px] text-zinc-400 leading-relaxed">Download a tiny backup file to keep safe or send on WhatsApp, then load it on your phone anytime.</p>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">Download a tiny backup file to keep safe or load on another device anytime.</p>
         <div class="grid grid-cols-2 gap-2">
-          <button id="export-save-btn" class="py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-amber-400/35 text-xs font-semibold text-amber-200 transition inline-flex items-center justify-center gap-1.5">
+          <button id="export-save-btn" class="py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition inline-flex items-center justify-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             Download Save
           </button>
@@ -941,7 +979,7 @@
         </div>
       </div>
 
-      <p class="text-[10.5px] text-zinc-500 text-center">No accounts · No database · Works offline on phones &amp; laptops</p>
+      <p class="text-[10.5px] text-zinc-500 text-center">Token stays privately in your browser · Never shared in links or data.json</p>
     </div>
   </div>
 
@@ -2970,11 +3008,195 @@
       e.target.value = '';
     });
 
+    // =========================================================================
+    // GITHUB LIVE SYNC (Free token stored ONLY in host browser -> data.json)
+    // =========================================================================
+    const GH_REPO_KEY = 'fc27_gh_repo_v1';
+    const GH_TOKEN_KEY = 'fc27_gh_token_v1';
+    const GH_SYNCED_AT_KEY = 'fc27_gh_synced_at_v1';
+    const DEFAULT_GH_REPO = 'Maazo786/fc27-tournament';
+    const GH_DATA_PATH = 'data.json';
+
+    function encodeUtf8Base64Standard(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function getGhRepo() {
+      try {
+        const v = (localStorage.getItem(GH_REPO_KEY) || '').trim();
+        return v || DEFAULT_GH_REPO;
+      } catch (e) { return DEFAULT_GH_REPO; }
+    }
+
+    function getGhToken() {
+      try { return (localStorage.getItem(GH_TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function refreshGhUi() {
+      const repoEl = document.getElementById('gh-repo-input');
+      const tokenEl = document.getElementById('gh-token-input');
+      const badgeEl = document.getElementById('gh-sync-badge');
+      const lastEl = document.getElementById('gh-last-sync');
+      const token = getGhToken();
+      if (repoEl && document.activeElement !== repoEl) repoEl.value = getGhRepo();
+      if (tokenEl && document.activeElement !== tokenEl) tokenEl.value = token;
+      if (badgeEl) {
+        if (token) {
+          badgeEl.textContent = 'Host Ready';
+          badgeEl.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
+        } else {
+          badgeEl.textContent = 'Viewer Mode';
+          badgeEl.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-400';
+        }
+      }
+      if (lastEl) {
+        try {
+          const ts = localStorage.getItem(GH_SYNCED_AT_KEY);
+          if (ts) {
+            const d = new Date(ts);
+            lastEl.textContent = 'Synced: ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + d.toLocaleDateString();
+          } else {
+            lastEl.textContent = "Friends don't need a token.";
+          }
+        } catch (e) {}
+      }
+    }
+
+    async function publishLiveToGitHub() {
+      const repoInput = document.getElementById('gh-repo-input');
+      const tokenInput = document.getElementById('gh-token-input');
+      const btn = document.getElementById('gh-publish-btn');
+      const repo = (repoInput ? repoInput.value : getGhRepo()).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+      const token = (tokenInput ? tokenInput.value : getGhToken()).trim();
+
+      if (!repo || !repo.includes('/')) {
+        showShareFeedback('err', 'Enter your GitHub repo as owner/repo (for example: Maazo786/fc27-tournament).');
+        return;
+      }
+      if (!token) {
+        showShareFeedback('err', 'Paste your free GitHub Personal Access Token first to publish live.');
+        return;
+      }
+
+      try {
+        localStorage.setItem(GH_REPO_KEY, repo);
+        localStorage.setItem(GH_TOKEN_KEY, token);
+      } catch (e) {}
+
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Publishing...'; }
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${GH_DATA_PATH}`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Check if data.json already exists to grab its sha
+        let sha = null;
+        const getRes = await fetch(apiUrl + '?ref=main', { method: 'GET', headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha || null;
+        } else if (getRes.status === 401 || getRes.status === 403) {
+          throw new Error('Token was rejected by GitHub. Check that Contents permission is set to Read and write.');
+        }
+
+        const bundle = buildSaveBundle();
+        const contentB64 = encodeUtf8Base64Standard(JSON.stringify(bundle, null, 2));
+        const payload = {
+          message: 'Update FC 27 tournament data',
+          content: contentB64,
+          branch: 'main'
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub error (${putRes.status})`);
+        }
+
+        try { localStorage.setItem(GH_SYNCED_AT_KEY, bundle.savedAt); } catch (e) {}
+        refreshGhUi();
+        showShareFeedback('ok', 'Published live to GitHub! Friends can refresh the link on their phones in ~30–60 sec.');
+      } catch (err) {
+        showShareFeedback('err', 'Publish failed: ' + (err && err.message ? err.message : String(err)));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    async function pullLiveDataJson(showErrors = false) {
+      try {
+        const res = await fetch('./' + GH_DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) {
+          if (showErrors) {
+            showShareFeedback('err', 'No live data.json found yet. Tap Publish Live once to create it.');
+          }
+          return false;
+        }
+        const remote = await res.json();
+        if (!remote || typeof remote !== 'object') return false;
+
+        // Apply remote live data
+        if (applySaveBundle(remote)) {
+          if (remote.savedAt) {
+            try { localStorage.setItem(GH_SYNCED_AT_KEY, remote.savedAt); } catch (e) {}
+          }
+          refreshGhUi();
+          if (showErrors) {
+            showShareFeedback('ok', 'Loaded the latest live tournament data!');
+          }
+          return true;
+        }
+      } catch (err) {
+        if (showErrors) {
+          showShareFeedback('err', 'Could not reach live data. Make sure you are opening the GitHub Pages link.');
+        }
+      }
+      return false;
+    }
+
+    document.getElementById('gh-publish-btn').addEventListener('click', publishLiveToGitHub);
+    document.getElementById('gh-pull-btn').addEventListener('click', () => pullLiveDataJson(true));
+    document.getElementById('gh-repo-input').addEventListener('change', (e) => {
+      try { localStorage.setItem(GH_REPO_KEY, e.target.value.trim() || DEFAULT_GH_REPO); } catch (err) {}
+    });
+    document.getElementById('gh-token-input').addEventListener('change', (e) => {
+      try { localStorage.setItem(GH_TOKEN_KEY, e.target.value.trim()); } catch (err) {}
+      refreshGhUi();
+    });
+    document.getElementById('gh-clear-token-btn').addEventListener('click', () => {
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+      const tokenEl = document.getElementById('gh-token-input');
+      if (tokenEl) tokenEl.value = '';
+      refreshGhUi();
+      showShareFeedback('ok', 'Token removed from this browser.');
+    });
+
+    // Refresh GitHub sync fields whenever Save & Share modal opens
+    document.getElementById('open-share-btn').addEventListener('click', refreshGhUi);
+
     // Auto-load tournament if opened from a #fc27= share link
     function loadFromUrlHash() {
       try {
         const h = window.location.hash || '';
-        if (!h.startsWith('#fc27=')) return;
+        if (!h.startsWith('#fc27=')) return false;
         const payload = decodeBase64ToBundle(h.slice(6));
         if (applySaveBundle(payload)) {
           if (window.history && window.history.replaceState) {
@@ -2983,8 +3205,10 @@
           showShareFeedback('ok', 'Loaded shared tournament from link!');
           shareModal.classList.remove('hidden');
           if (window.lucide) lucide.createIcons();
+          return true;
         }
       } catch (e) {}
+      return false;
     }
 
     // Init
@@ -3352,7 +3576,8 @@
     }
 
     if (window.lucide) lucide.createIcons();
-    loadFromUrlHash();
+    refreshGhUi();
+    if (!loadFromUrlHash()) { pullLiveDataJson(false); }
     window._confettiReady = true;
   </script>
   <!-- Sticky Phone Bottom Navigation (shown in Phone Site mode) -->
